@@ -5,7 +5,7 @@ Incluye:
 - style.css: diseño adaptable a móvil y computadora.
 - script.js: menú para móvil.
 - imagenes/banner.jpg: primera imagen (banner).
-- imagenes/perfil.jpg: segunda imagen (foto de perfil).
+- imagenes/perfil.jpg: segunda imagen (foto de perfil).\n- imagenes/eskmc.png: logo de EskMC Network para la sección Mini-Media.
 
 PUBLICAR EN GITHUB PAGES
 1. Crea un repositorio llamado TU-USUARIO.github.io (reemplaza TU-USUARIO por tu usuario de GitHub).
