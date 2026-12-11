@@ -1,0 +1,20 @@
+PORTAFOLIO DE CREADOR/A DE CONTENIDO
+
+Incluye:
+- index.html: contenido de la página.
+- style.css: diseño adaptable a móvil y computadora.
+- script.js: menú para móvil.
+- imagenes/banner.jpg: primera imagen (banner).
+- imagenes/perfil.jpg: segunda imagen (foto de perfil).
+
+PUBLICAR EN GITHUB PAGES
+1. Crea un repositorio llamado TU-USUARIO.github.io (reemplaza TU-USUARIO por tu usuario de GitHub).
+2. Sube todos los archivos y la carpeta imagenes a la raíz del repositorio.
+3. En Settings > Pages selecciona Deploy from a branch, branch main y carpeta /(root). Guarda.
+4. Tu página quedará en https://TU-USUARIO.github.io/
+
+PERSONALIZAR
+- Edita los textos en index.html.
+- Cambia los enlaces href="#" de TikTok, YouTube, Instagram y Discord por tus enlaces reales.
+- Mantén los nombres banner.jpg y perfil.jpg si reemplazas las imágenes.
+- El fondo usa el degradado solicitado: #E88BAA a #FFD1DC.
