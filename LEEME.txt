@@ -1,20 +1,32 @@
-PORTAFOLIO DE CREADOR/A DE CONTENIDO
+PORTAFOLIO DE CREADOR DE CONTENIDO – MINECRAFT
 
-Incluye:
-- index.html: contenido de la página.
-- style.css: diseño adaptable a móvil y computadora.
-- script.js: menú para móvil.
-- imagenes/banner.jpg: primera imagen (banner).
-- imagenes/perfil.jpg: segunda imagen (foto de perfil).\n- imagenes/eskmc.png: logo de EskMC Network para la sección Mini-Media.
+ARCHIVOS
+- index.html: contenido y secciones de la página.
+- style.css: diseño adaptable a celulares y computadoras.
+- script.js: menú desplegable para móviles.
+- imagenes/banner.jpg: banner personal.
+- imagenes/perfil.jpg: foto de perfil.
+- imagenes/eskmc.png: logo de EskMC.
+
+SECCIONES
+- Inicio
+- Sobre mí
+- Contenido
+- Trayectoria: aquí aparecen todos los servidores y comunidades en los que participas.
+- Contacto
+
+En Trayectoria, EskMC aparece con el cargo “Mini-Media”. Los próximos servidores se agregan en esa misma sección como nuevas tarjetas; no hace falta crear nuevas categorías del menú.
 
 PUBLICAR EN GITHUB PAGES
 1. Crea un repositorio llamado TU-USUARIO.github.io (reemplaza TU-USUARIO por tu usuario de GitHub).
-2. Sube todos los archivos y la carpeta imagenes a la raíz del repositorio.
-3. En Settings > Pages selecciona Deploy from a branch, branch main y carpeta /(root). Guarda.
-4. Tu página quedará en https://TU-USUARIO.github.io/
+2. Descomprime este ZIP y sube TODOS los archivos y la carpeta imagenes a la raíz del repositorio.
+3. En GitHub abre Settings > Pages.
+4. En Build and deployment selecciona “Deploy from a branch”, branch “main” y carpeta “/(root)”. Guarda.
+5. Tu web quedará publicada en https://TU-USUARIO.github.io/
 
 PERSONALIZAR
-- Edita los textos en index.html.
-- Cambia los enlaces href="#" de TikTok, YouTube, Instagram y Discord por tus enlaces reales.
-- Mantén los nombres banner.jpg y perfil.jpg si reemplazas las imágenes.
-- El fondo usa el degradado solicitado: #E88BAA a #FFD1DC.
+- Edita los textos directamente en index.html.
+- Reemplaza los enlaces href="#" de TikTok, YouTube, Instagram y Discord por tus enlaces reales.
+- Para añadir un servidor a Trayectoria, duplica el bloque <article class="eskmc-card">...</article> de index.html y actualiza su logo, nombre, cargo y descripción.
+- Si cambias tus imágenes, conserva los nombres banner.jpg y perfil.jpg, o actualiza sus rutas en index.html.
+- El fondo utiliza el degradado rosa #E88BAA a #FFD1DC.
