@@ -69,3 +69,8 @@ nav{justify-content:flex-start;gap:14px}
 #volume{width:84px;accent-color:#ff2a48}
 .player #status{font-size:.7rem}
 .views{margin-top:14px;font-size:.75rem;color:#ffe9ec;text-shadow:0 0 8px rgba(255,42,72,.8)}
+
+/* Bio debajo de la foto, etiqueta al lado */
+header{align-items:center}
+.who{padding-top:8px}
+.profile>.bio{text-align:left;margin:0 0 16px}
