@@ -1,0 +1,36 @@
+iNotDrako - Portafolio para GitHub Pages
+
+ANTES DE PUBLICAR
+
+La canción y las imágenes ya están incluidas en assets/.
+
+Canva: tu enlace termina en /edit. Si permite editar, cualquier visitante
+   podría modificar tu diseño. Usa Compartir > enlace de solo lectura y
+   sustitúyelo en index.html.
+
+PUBLICAR EN GITHUB PAGES
+
+1. Crea un repositorio público y sube el CONTENIDO de la carpeta iNotDrako
+   (index.html debe quedar en la raíz). Comprueba que se suba .nojekyll.
+2. Settings > Pages > Deploy from a branch > main > / (root).
+3. En Custom domain escribe inotdrako.xyz y guarda.
+
+DNS EN NAMECHEAP (Domain List > Manage > Advanced DNS)
+
+Borra los registros previos de @ y www (parking o redirecciones).
+
+Type    Host  Value
+A       @     185.199.108.153
+A       @     185.199.109.153
+A       @     185.199.110.153
+A       @     185.199.111.153
+CNAME   www   TU_USUARIO.github.io
+
+Sustituye TU_USUARIO por tu usuario real de GitHub (sin el nombre del
+repositorio). El cambio puede tardar hasta 24 horas. Cuando GitHub lo
+verifique, activa "Enforce HTTPS" en Settings > Pages.
+
+NOTA SOBRE EL AUTOPLAY
+Los navegadores suelen bloquear el sonido automático; en ese caso empieza
+con el primer clic, toque o tecla. En iPhone/iPad el volumen lo controla el
+dispositivo, así que el 40 % no se aplica.
