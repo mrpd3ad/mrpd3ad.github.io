@@ -4,10 +4,6 @@ ANTES DE PUBLICAR
 
 La canción y las imágenes ya están incluidas en assets/.
 
-Canva: tu enlace termina en /edit. Si permite editar, cualquier visitante
-   podría modificar tu diseño. Usa Compartir > enlace de solo lectura y
-   sustitúyelo en index.html.
-
 PUBLICAR EN GITHUB PAGES
 
 1. Crea un repositorio público y sube el CONTENIDO de la carpeta iNotDrako
