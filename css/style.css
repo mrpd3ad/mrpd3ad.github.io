@@ -31,3 +31,9 @@ button svg+svg,.playing button svg:first-child{display:none}
 @keyframes beat{to{height:16px}}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.server{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);color:var(--text);text-decoration:none;text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
+.server:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:0 8px 24px rgba(224,36,59,.25)}
+.server img{flex:none;width:54px;height:54px;border-radius:14px;object-fit:contain}
+.info{flex:1;min-width:0;display:grid;gap:3px;font-size:.85rem}
+.info small{font-size:.68rem;color:var(--muted);line-height:1.5}
+.join{flex:none;padding:8px 14px;border-radius:10px;background:var(--red);font-size:.75rem;font-weight:700}
