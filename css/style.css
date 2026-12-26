@@ -38,3 +38,4 @@ button svg+svg,.playing button svg:first-child{display:none}
 .info small{font-size:.68rem;color:var(--muted);line-height:1.5}
 .join{flex:none;padding:8px 14px;border-radius:10px;background:var(--red);font-size:.75rem;font-weight:700}
 .emoji,.server .emoji{display:inline-block;width:1.35em;height:1.35em;border-radius:0;vertical-align:-.3em;object-fit:contain}
+.bio { white-space: pre-line; line-height: 1.9; }
