@@ -30,3 +30,10 @@ NOTA SOBRE EL AUTOPLAY
 Los navegadores suelen bloquear el sonido automático; en ese caso empieza
 con el primer clic, toque o tecla. En iPhone/iPad el volumen lo controla el
 dispositivo, así que el 40 % no se aplica.
+
+EMOJIS DE DISCORD
+En Discord escribe \ delante del emoji (\:nombre:) y envíalo. Verás
+<:nombre:123456789012345678> (o <a:...> si es animado).
+En index.html escríbelo con llaves: {nombre:123456789012345678}
+o {a:nombre:123456789012345678}. Funciona en la descripción y en la
+tarjeta del servidor.

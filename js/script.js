@@ -47,3 +47,17 @@ fetch('https://discord.com/api/v10/invites/yhXwX8cyeE?with_counts=true')
     el.hidden = false;
   })
   .catch(() => {});
+
+// Emojis de Discord: {nombre:ID} (fijo) o {a:nombre:ID} (animado).
+document.querySelectorAll('.bio, .info strong, .info small').forEach((el) => {
+  if (!/\{(a:)?\w+:\d{17,20}\}/.test(el.textContent)) return;
+  const parts = el.textContent.split(/\{(a:)?(\w+):(\d{17,20})\}/);
+  el.textContent = parts[0];
+  for (let i = 1; i < parts.length; i += 4) {
+    const img = document.createElement('img');
+    img.className = 'emoji';
+    img.alt = `:${parts[i + 1]}:`;
+    img.src = `https://cdn.discordapp.com/emojis/${parts[i + 2]}.${parts[i] ? 'gif' : 'png'}`;
+    el.append(img, parts[i + 3]);
+  }
+});
