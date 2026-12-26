@@ -38,3 +38,34 @@ button svg+svg,.playing button svg:first-child{display:none}
 .info small{font-size:.68rem;color:var(--muted);line-height:1.5}
 .join{flex:none;padding:8px 14px;border-radius:10px;background:var(--red);font-size:.75rem;font-weight:700}
 .emoji,.server .emoji{display:inline-block;width:1.35em;height:1.35em;border-radius:0;vertical-align:-.3em;object-fit:contain}
+.bio { white-space: pre-line; line-height: 1.9; }
+
+/* Cursor personalizado */
+*{cursor:url("../assets/icons/cursor.png") 6 1,auto!important}
+/* Foto a la izquierda */
+header{display:flex;align-items:flex-start;gap:16px;text-align:left;margin-bottom:20px}
+.avatar{flex:none;width:104px;height:104px;margin:-44px 0 0}
+.who{min-width:0;padding-top:12px}
+h1{font-size:clamp(1.6rem,8vw,2.3rem)}
+.tag{margin-top:8px}.bio{margin-top:8px}
+/* Neón */
+h1{color:#fff;text-shadow:0 0 4px #fff,0 0 12px #ff2a48,0 0 28px #ff002b,0 0 48px #b3001e;animation:neon 2.4s ease-in-out infinite alternate}
+.tag{color:#fff;border-color:#ff2a48;text-shadow:0 0 8px #ff2a48;box-shadow:0 0 10px rgba(255,42,72,.6),inset 0 0 8px rgba(255,42,72,.4)}
+.bio,.info strong{color:#ffe9ec;text-shadow:0 0 8px rgba(255,42,72,.8)}
+@keyframes neon{to{filter:brightness(1.25)}}
+/* Enlaces 1 2 3, solo iconos */
+nav{display:flex;justify-content:center;gap:18px;margin:0 0 18px}
+nav a{width:54px;height:54px;min-height:0;border-radius:50%;box-shadow:0 0 12px rgba(255,42,72,.35)}
+nav svg{width:23px;height:23px;filter:drop-shadow(0 0 5px #ff2a48)}
+/* Toca para ver */
+#gate{position:fixed;inset:0;z-index:20;width:100%;height:100%;border:0;border-radius:0;background:rgba(5,1,2,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 1.1rem Sora,system-ui,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 8px #ff2a48,0 0 24px #ff002b;transition:opacity .5s,visibility .5s}
+#gate:hover{background:rgba(5,1,2,.92)}
+#gate.gone{opacity:0;visibility:hidden}
+
+/* Enlaces debajo de la foto */
+header{margin-bottom:14px}
+nav{justify-content:flex-start;gap:14px}
+/* Volumen y vistas */
+#volume{width:84px;accent-color:#ff2a48}
+.player #status{font-size:.7rem}
+.views{margin-top:14px;font-size:.75rem;color:#ffe9ec;text-shadow:0 0 8px rgba(255,42,72,.8)}

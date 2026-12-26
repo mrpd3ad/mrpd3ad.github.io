@@ -61,3 +61,30 @@ document.querySelectorAll('.bio, .info strong, .info small').forEach((el) => {
     el.append(img, parts[i + 3]);
   }
 });
+
+// Pantalla "toca para ver": al tocarla se abre el perfil y suena la música.
+const gate = document.getElementById('gate');
+const card = document.querySelector('.card');
+card.inert = true;
+gate.addEventListener('click', () => {
+  gate.classList.add('gone');
+  card.inert = false;
+  userPaused = false;
+  if (!missing) { audio.currentTime = 0; play(); }
+});
+
+// Control de volumen (en iPhone/iPad manda el volumen del dispositivo).
+document.getElementById('volume').addEventListener('input', (e) => {
+  audio.volume = e.target.value / 100;
+});
+
+// Contador de vistas. En pruebas locales solo lee, sin sumar.
+const isSite = /(^|\.)inotdrako\.xyz$/.test(location.hostname);
+fetch(`https://abacus.jasoncameron.dev/${isSite ? 'hit' : 'get'}/inotdrako.xyz/visitas`)
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((d) => {
+    const el = document.getElementById('views');
+    el.textContent = `👁 ${d.value.toLocaleString('es')} vistas`;
+    el.hidden = false;
+  })
+  .catch(() => {});
