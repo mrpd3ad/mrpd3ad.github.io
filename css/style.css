@@ -74,3 +74,8 @@ nav{justify-content:flex-start;gap:14px}
 header{align-items:center}
 .who{padding-top:8px}
 .profile>.bio{text-align:left;margin:0 0 16px}
+/* Fuente Minecraft en toda la web */
+@font-face{font-family:MinecraftWeb;src:url("../assets/fonts/Minecraft.ttf") format("truetype");font-display:swap}
+body,button,#gate{font-family:MinecraftWeb,Sora,system-ui,sans-serif}
+body{font-synthesis:none}
+h1{letter-spacing:0;font-weight:400}
