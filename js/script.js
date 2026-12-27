@@ -37,16 +37,6 @@ events.forEach((e) => document.addEventListener(e, firstInteraction));
 if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onMissing();
 else play();
 
-// Miembros del servidor en vivo; si Discord no responde, la línea queda oculta.
-fetch('https://discord.com/api/v10/invites/yhXwX8cyeE?with_counts=true')
-  .then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then((d) => {
-    if (!d.approximate_member_count) return;
-    const el = document.getElementById('members');
-    el.textContent = `${d.approximate_presence_count} en línea · ${d.approximate_member_count} miembros`;
-    el.hidden = false;
-  })
-  .catch(() => {});
 
 // Emojis de Discord: {nombre:ID} (fijo) o {a:nombre:ID} (animado).
 document.querySelectorAll('.bio, .info strong, .info small').forEach((el) => {
