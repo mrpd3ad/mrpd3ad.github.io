@@ -34,7 +34,7 @@ audio.addEventListener('play', render);
 audio.addEventListener('pause', render);
 audio.addEventListener('error', onMissing);
 events.forEach((e) => document.addEventListener(e, firstInteraction));
-if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onMissing();
+if (audio.error) onMissing();
 else play();
 
 
@@ -78,3 +78,41 @@ fetch(`https://abacus.jasoncameron.dev/${isSite ? 'hit' : 'get'}/inotdrako.xyz/v
     el.hidden = false;
   })
   .catch(() => {});
+
+// Rayos de fondo. Se desactivan si el visitante pide menos movimiento.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const canvas = document.getElementById('rayos');
+  const ctx = canvas.getContext('2d');
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  addEventListener('resize', resize);
+  resize();
+  const bolt = (x, y, length, width) => {
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    for (const end = y + length; y < end;) {
+      x += (Math.random() - 0.5) * 60;
+      y += 15 + Math.random() * 30;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  };
+  const strike = () => {
+    const side = Math.random() < 0.5 ? 0 : 0.7;
+    const x = canvas.width * (side + Math.random() * 0.3);
+    canvas.style.transition = 'none';
+    canvas.style.opacity = '1';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#bcd4ff';
+    ctx.shadowColor = '#3d6bff';
+    ctx.shadowBlur = 18;
+    bolt(x, 0, canvas.height * (0.5 + Math.random() * 0.5), 2.5);
+    bolt(x, canvas.height * 0.2, canvas.height * 0.3, 1);
+    setTimeout(() => {
+      canvas.style.transition = 'opacity .5s';
+      canvas.style.opacity = '0';
+    }, 120);
+    setTimeout(strike, 900 + Math.random() * 1800);
+  };
+  strike();
+}
