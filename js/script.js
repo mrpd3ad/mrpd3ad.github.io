@@ -79,40 +79,46 @@ fetch(`https://abacus.jasoncameron.dev/${isSite ? 'hit' : 'get'}/inotdrako.xyz/v
   })
   .catch(() => {});
 
-// Rayos de fondo. Se desactivan si el visitante pide menos movimiento.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Rayos de fondo: siempre visibles, tenues y sin destellos.
+(() => {
   const canvas = document.getElementById('rayos');
   const ctx = canvas.getContext('2d');
-  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Cada rayo pasa suavemente de una forma a otra.
+  const shape = () => Array.from({ length: 16 }, () => Math.random() - 0.5);
+  const bolts = [0.05, 0.16, 0.84, 0.95].map((x) => ({ x, from: shape(), to: shape() }));
+  const PERIOD = 4000;
+  let start = performance.now();
+  const draw = (now) => {
+    let t = (now - start) / PERIOD;
+    if (t >= 1) {
+      bolts.forEach((b) => { b.from = b.to; b.to = shape(); });
+      start = now;
+      t = 0;
+    }
+    const ease = t * t * (3 - 2 * t);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#9dbcff';
+    ctx.shadowColor = '#3d6bff';
+    ctx.shadowBlur = 16;
+    ctx.lineWidth = 1.8;
+    bolts.forEach((b) => {
+      ctx.beginPath();
+      b.from.forEach((v, i) => {
+        const x = b.x * canvas.width + (v + (b.to[i] - v) * ease) * 55;
+        const y = (i / 15) * canvas.height;
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      });
+      ctx.stroke();
+    });
+    if (!still) requestAnimationFrame(draw);
+  };
+  const resize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    if (still) draw(performance.now());
+  };
   addEventListener('resize', resize);
   resize();
-  const bolt = (x, y, length, width) => {
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    for (const end = y + length; y < end;) {
-      x += (Math.random() - 0.5) * 60;
-      y += 15 + Math.random() * 30;
-      ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  };
-  const strike = () => {
-    const side = Math.random() < 0.5 ? 0 : 0.7;
-    const x = canvas.width * (side + Math.random() * 0.3);
-    canvas.style.transition = 'none';
-    canvas.style.opacity = '1';
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#bcd4ff';
-    ctx.shadowColor = '#3d6bff';
-    ctx.shadowBlur = 18;
-    bolt(x, 0, canvas.height * (0.5 + Math.random() * 0.5), 2.5);
-    bolt(x, canvas.height * 0.2, canvas.height * 0.3, 1);
-    setTimeout(() => {
-      canvas.style.transition = 'opacity .5s';
-      canvas.style.opacity = '0';
-    }, 120);
-    setTimeout(strike, 900 + Math.random() * 1800);
-  };
-  strike();
-}
+  if (!still) requestAnimationFrame(draw);
+})();
